@@ -20,7 +20,7 @@ Column {
   // Groups folded by hand; big groups start folded.
   property var folds: ({})
   property real now: Date.now()
-  readonly property var order: NM.keyboardOrder(groups, folds)
+  readonly property var order: NM.keyboardOrder(groups, folds, [])
   onOrderChanged: island.keyboardOrder = order
   Component.onCompleted: island.keyboardOrder = order
 
