@@ -296,7 +296,7 @@ Item {
   readonly property bool glassy: barLook === "glassy"
 
   // The only Hyprland call the island makes; off with "blur": false.
-  readonly property bool wantsBlur: glassy && cfg.blur
+  readonly property bool wantsBlur: cfg.blur && (glassy || (cfg.statusStrip && cfg.statusSurface === "glass"))
   property bool _blurApplied: false
   function syncBlur() {
     if (!wantsBlur && !_blurApplied) return

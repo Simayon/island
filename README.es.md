@@ -337,6 +337,14 @@ Para volver: `omarchy bar set thealejandro.island osd false` y
 `battery: false` silencia los vistazos de carga y batería baja. En equipos
 sin batería nunca aparecen.
 
+### Isla flotante e indicadores
+
+En Ajustes, activa **Isla flotante** para separar la isla de la barra y redondear las esquinas. **Indicadores de estado** sustituye la muesca cerrada en barras horizontales. Ambas opciones están desactivadas inicialmente.
+
+En **Orden de indicadores**, mueve o quita palabras de `wifi speed bluetooth clock alerts volume caps battery` y pulsa Intro. La velocidad de descarga se lee cada 1,5 segundos y el primer LED de bloqueo de mayúsculas cada 750 ms mientras la isla está cerrada. Se usa Wi-Fi antes que Ethernet.
+
+Con las notificaciones de la isla activadas, el modo personalizado muestra solo el icono para las aplicaciones de la lista separada por comas y el nombre para las demás. Al abrir la isla se conserva la lista completa.
+
 ## Notificaciones
 
 Desactivado por defecto. Con `notifications: island` la isla es tu

@@ -320,6 +320,24 @@ To go back: `omarchy bar set thealejandro.island osd false` and
 `battery: false` silences the charging and low-battery peeks. Desktops
 without a battery never show them.
 
+### Floating Island and status indicators
+
+In Settings → Look, **Floating island** adds a gap and rounds all corners of the existing island. **Status indicators** replaces the closed notch on horizontal bars. Both start off. To try them together, run
+
+```sh
+omarchy bar set thealejandro.island floating true --json
+omarchy bar set thealejandro.island statusStrip true --json
+```
+
+Edit **Indicator order** and press Enter. Move or remove any word in
+`wifi speed bluetooth clock alerts volume caps battery`. The clock follows the 12/24-hour setting.
+The strip uses Quickshell Networking, Bluetooth, PipeWire and UPower.
+While closed, it reads local download counters every 1.5 seconds and the first keyboard Caps Lock LED every 750 ms when selected. Speed uses connected Wi-Fi first, then Ethernet. Active mode shows transfers from 1 KiB/s. Hover mode keeps sampling for an immediate reading.
+
+Choose the bar colour, black or glass for the strip. Fullscreen peeks can be limited to urgent notifications and low battery, or hidden, on the focused fullscreen display. The compositor controls layer visibility.
+
+With Island notifications enabled, choose the normal preview, an icon or the app name. Custom mode shows names except for a comma-separated list of exact app names that show only an icon. This changes the glance only. Hovering opens the normal notification list.
+
 ## Notifications
 
 Off by default. With `notifications: island` the island is your
