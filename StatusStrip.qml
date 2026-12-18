@@ -24,7 +24,7 @@ Row {
   readonly property bool joining: Networking.wifiEnabled && !wifi?.connected
     && (wifi?.networks?.values ?? []).some(n => n.stateChanging)
   readonly property var connectedNetwork: (wifi?.networks?.values ?? []).find(n => n.connected)
-  readonly property bool paired: (Bluetooth.devices?.values ?? []).some(d => d.connected)
+  readonly property bool bluetoothConnected: (Bluetooth.devices?.values ?? []).some(d => d.connected)
   readonly property var sink: order.includes("volume") ? Pipewire.defaultAudioSink : null
   readonly property var battery: UPower.displayDevice
   readonly property int level: battery?.isPresent ? Math.round(100 * battery.percentage) : -1
@@ -103,10 +103,13 @@ Row {
       if (!link || (cfg.statusSpeed === "hover" && !nearby) || (cfg.statusSpeed === "transfer" && rate < 1024)) return ""
       return "↓" + (rate >= 1048576 ? Commons.I18n.formatNumber(rate / 1048576, 1) + " MiB/s"
         : Commons.I18n.formatNumber(Math.round(rate / 1024)) + " KiB/s")
-    case "bluetooth": return paired ? "󰂱" : ""
+    case "bluetooth": return bluetoothConnected ? "󰂱" : Bluetooth.defaultAdapter?.enabled ? "󰂯" : ""
     case "clock": return Qt.locale(Commons.I18n.formatLocale).toString(clock.date, island.hour24 ? "HH:mm" : "h:mm AP")
-    case "alerts": return !island.notificationsLive ? "" : island.unread
-      ? "󰂚 " + Commons.I18n.formatNumber(island.unread) : "󰂚"
+    case "alerts": {
+      if (!island.notificationsLive) return ""
+      const bell = island.doNotDisturb ? "󰂛" : "󰂚"
+      return island.unread ? bell + " " + Commons.I18n.formatNumber(island.unread) : bell
+    }
     case "volume": return !sink?.audio ? "" : sink.audio.muted ? "󰝟" : sink.audio.volume < 0.5 ? "󰖀" : "󰕾"
     case "caps": return caps.text().trim() === "1" ? "⇪" : ""
     case "battery": return level < 0 ? "" : Commons.I18n.formatNumber(level) + "%"

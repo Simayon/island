@@ -602,7 +602,9 @@ Item {
   // Third-party plugins can't reach Omarchy's services directly; everything
   // goes through the same IPC and commands the indicators use.
   property bool nightLight: false
-  property bool doNotDisturb: false
+  // The live server owns DND. A delayed toggleState reply must not undo a press.
+  property bool externalDnd: false
+  readonly property bool doNotDisturb: notify ? notify.doNotDisturb : externalDnd
   property bool stayAwake: false
   property bool recording: false
   property int reminderCount: 0
@@ -611,7 +613,7 @@ Item {
   function toggleNightLight() { runToggle(["omarchy-shell", "nightlight", "toggle"]) }
   function toggleDoNotDisturb() {
     // The island's own server answers directly instead of over IPC.
-    if (notify) { doNotDisturb = notify.setDnd(!notify.doNotDisturb); return }
+    if (notify) { notify.setDnd(!notify.doNotDisturb); return }
     runToggle(["omarchy-shell", "notifications", "toggleDnd"])
   }
   function toggleStayAwake() { runToggle(["omarchy-shell", "idle", "toggle"]) }
@@ -646,7 +648,7 @@ Item {
         var lines = text.split("\n")
         function json(i) { try { return JSON.parse(lines[i]) } catch (e) { return {} } }
         root.nightLight = json(0).enabled === true
-        root.doNotDisturb = String(lines[1]).trim() === "on"
+        root.externalDnd = String(lines[1]).trim() === "on"
         root.stayAwake = json(2).stayAwake === true
         root.recording = Number(lines[3]) > 0
         root.reminderCount = Number(json(4).count || 0)
@@ -1144,7 +1146,9 @@ Item {
   Connections {
     target: root.notify
     ignoreUnknownSignals: true
-    function onDoNotDisturbChanged() { root.doNotDisturb = root.notify.doNotDisturb }
+    function onDoNotDisturbChanged() {
+      Quickshell.execDetached(["omarchy-shell", "-q", "omarchy.indicators", "refresh"])
+    }
   }
 
   // The notifications page counts as read once it's on screen.
@@ -1225,7 +1229,7 @@ Item {
     function toggleDnd(): string { root.toggleDoNotDisturb(); return isDnd() }
     function setDnd(value: string): string {
       var v = String(value || "").toLowerCase()
-      if (root.notify) root.doNotDisturb = root.notify.setDnd(v === "true" || v === "1" || v === "on" || v === "yes")
+      if (root.notify) root.notify.setDnd(v === "true" || v === "1" || v === "on" || v === "yes")
       return isDnd()
     }
     function act(): string { return root.notify && root.notify.actOnNewest() ? "ok" : "none" }

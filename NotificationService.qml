@@ -311,6 +311,14 @@ Item {
 
   // ---------------------------------------------------------------- glance
 
+  // Keep silenced notifications in the list, including those already queued.
+  onDoNotDisturbChanged: {
+    if (!doNotDisturb) return
+    queue = queue.filter(key => NM.bypassesQuiet(rowFor(key)))
+    if (current && !NM.bypassesQuiet(current) && island.peekReason === "notification")
+      island.peeking = false
+  }
+
   function enqueue(row) {
     // Several from one app (or site) in a row read as one glance with a count.
     if (current && NM.groupKey(current) === NM.groupKey(row) &&row.time - current.time < 3000 && island.peekReason === "notification") {
