@@ -332,7 +332,9 @@ omarchy bar set thealejandro.island statusStrip true --json
 Edit **Indicator order** and press Enter. Move or remove any word in
 `wifi speed bluetooth clock alerts volume caps battery`. The clock follows the 12/24-hour setting.
 The strip uses Quickshell Networking, Bluetooth, PipeWire and UPower.
-While closed, it reads local download counters every 1.5 seconds and the first keyboard Caps Lock LED every 750 ms when selected. Speed uses connected Wi-Fi first, then Ethernet. Active mode shows transfers from 1 KiB/s. Hover mode keeps sampling for an immediate reading.
+While closed, it reads local download counters every 1.5 seconds and the first keyboard Caps Lock LED every 750 ms when selected. Speed uses connected Wi-Fi first, then Ethernet. Active mode shows transfers from 1 KiB/s. Hover mode keeps sampling for an immediate reading and shows it only over the indicator row.
+
+With Island notifications enabled, click the bell to open the grouped notification list and history, even with no unread items.
 
 Choose the bar colour, black or glass for the strip. Fullscreen peeks can be limited to urgent notifications and low battery, or hidden, on the focused fullscreen display. The compositor controls layer visibility.
 

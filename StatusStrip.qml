@@ -13,7 +13,6 @@ import qs.Commons as Commons
 Row {
   id: strip
   required property var island
-  required property bool nearby
   required property bool resting
   readonly property var cfg: island.cfg
   readonly property var order: cfg.statusOrder.slice(0, 256).split(/\s+/).filter((s, i, a) =>
@@ -33,6 +32,7 @@ Row {
   readonly property bool motion: island.animate && resting && Style.duration(250) > 0
   spacing: Style.space(9)
 
+  HoverHandler { id: pointer }
   PwObjectTracker { objects: strip.sink ? [strip.sink] : [] }
   SystemClock { id: clock; precision: SystemClock.Minutes }
 
@@ -99,12 +99,13 @@ Row {
       const signalLevel = connectedNetwork?.signalStrength ?? 1
       return signalLevel < 0.25 ? "󰤟" : signalLevel < 0.45 ? "󰤢" : signalLevel < 0.6 ? "󰤥" : "󰤨"
     case "speed":
-      if (!link || (cfg.statusSpeed === "hover" && !nearby) || (cfg.statusSpeed === "transfer" && rate < 1024)) return ""
+      if (!link || (cfg.statusSpeed === "hover" && !pointer.hovered) || (cfg.statusSpeed === "transfer" && rate < 1024)) return ""
       return "↓" + (rate >= 1048576 ? Commons.I18n.formatNumber(rate / 1048576, 1) + " MiB/s"
         : Commons.I18n.formatNumber(Math.round(rate / 1024)) + " KiB/s")
     case "bluetooth": return paired ? "󰂱" : ""
     case "clock": return Qt.locale(Commons.I18n.formatLocale).toString(clock.date, island.hour24 ? "HH:mm" : "h:mm AP")
-    case "alerts": return island.notificationsLive && island.unread ? "󰂚 " + Commons.I18n.formatNumber(island.unread) : ""
+    case "alerts": return !island.notificationsLive ? "" : island.unread
+      ? "󰂚 " + Commons.I18n.formatNumber(island.unread) : "󰂚"
     case "volume": return !sink?.audio ? "" : sink.audio.muted ? "󰝟" : sink.audio.volume < 0.5 ? "󰖀" : "󰕾"
     case "caps": return caps.text().trim() === "1" ? "⇪" : ""
     case "battery": return level < 0 ? "" : Commons.I18n.formatNumber(level) + "%"

@@ -592,7 +592,6 @@ PanelWindow {
         visible: win.compact
         sourceComponent: StatusStrip {
           island: win.island
-          nearby: hover.hovered
           resting: win.mode === "closed"
         }
       }
