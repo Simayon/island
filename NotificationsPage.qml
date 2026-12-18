@@ -81,7 +81,7 @@ Column {
     bottomPadding: Style.spacing.lg
     Glyph {
       anchors.horizontalCenter: parent.horizontalCenter
-      text: "󰂚"
+      text: root.island.doNotDisturb ? "󰂛" : "󰂚"
       color: Util.alpha(Commons.Color.accent, 0.8)
       font.family: Style.font.family
       font.pixelSize: Style.font.icon + Style.space(10)

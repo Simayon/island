@@ -141,7 +141,8 @@ Row {
         id: labelText
         textFormat: Text.PlainText
         text: strip.label(slot.modelData)
-        color: strip.ink
+        color: slot.modelData === "alerts" && strip.island.doNotDisturb
+          ? (strip.cfg.statusSurface === "black" ? "#ffc57a" : Commons.Color.accent) : strip.ink
         font.family: Style.font.family
         font.pixelSize: Style.font.body
       }

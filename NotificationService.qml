@@ -137,17 +137,16 @@ Item {
     setRows(next)
   }
 
-  // The sender's object is gone (it closed it, we dismissed it, or it
-  // expired): the row stays as history, without anything that needed it.
+  // Keep expired or sender-closed rows unless the user removed them.
   function closedByServer(key) {
     if (!refs[key]) return
     delete refs[key]
     queue = queue.filter(k => k !== key)
+    if (current && current.key === key && island.peekReason === "notification") island.peeking = false
     var r = rowFor(key)
     if (!r) return
     patch(key, { live: false, actions: [], hasDefault: false, execArgv: null, reply: false,
       image: r.image.indexOf("image://qsimage/") === 0 ? "" : r.image })
-    if (current && current.key === key && island.peekReason === "notification") island.peeking = false
   }
 
   function release(key, how) {
@@ -163,13 +162,13 @@ Item {
 
   // ---------------------------------------------------------------- actions
 
-  // Dismissing a live notification keeps it, read, under "Earlier"; a row
-  // that is already history goes for good.
+  // Remove before dismissing: the sender can signal closed synchronously.
   function dismiss(key) {
-    var r = rowFor(key)
+    const r = rowFor(key)
     if (!r) return false
-    if (r.live) { patch(key, { read: true }); return release(key, "dismiss") }
-    setRows(rows.filter(function(x) { return x.key !== key }))
+    delete seen[key]
+    setRows(rows.filter(row => row.key !== key))
+    if (r.live) release(key, "dismiss")
     return true
   }
   function dismissAll() {
@@ -443,7 +442,8 @@ Item {
     onExited: storeFile.setText(body)
   }
   function flush() {
-    if (!cfg.notifyHistory || storeMaker.running) return
+    if (!cfg.notifyHistory) return
+    if (storeMaker.running) { saveTimer.restart(); return }
     storeMaker.body = NM.serialise(rows)
     storeMaker.running = true
   }

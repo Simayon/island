@@ -379,6 +379,7 @@ notification server:
   activity. When you leave the list, cards that were at least half visible
   after scrolling settled count as read. Folded and offscreen cards keep
   their unread state. **Mark read** covers the entire list.
+- The × on a card removes it immediately. Expired and sender-closed alerts remain in history.
 - **Earlier** labels closed notifications from the last 24 hours (at most
   `notifyHistoryLimit`), kept in
   `~/.local/state/omarchy/island/notifications.json`, readable only by you.
