@@ -380,7 +380,10 @@ servidor de notificaciones:
   **Silencio** es el mismo «no molestar» de Omarchy (se guarda en el
   propio `~/.local/state/omarchy/notifications/quiet.json` de Omarchy), así
   que el indicador de la barra y el toggle del dock coinciden.
-- **Anteriores** lista las notificaciones cerradas de las últimas 24 horas
+- La lista se desplaza bajo los controles y ordena los grupos por actividad
+  reciente. Al salir solo se marcan como leídas las tarjetas visibles al
+  menos a la mitad tras detenerse. Las ocultas conservan su estado.
+- **Anteriores** identifica las notificaciones cerradas de las últimas 24 horas
   (como mucho `notifyHistoryLimit`), guardadas en
   `~/.local/state/omarchy/island/notifications.json`, legible solo por ti.
   No se guardan las imágenes enviadas por el bus ni los botones.

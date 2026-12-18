@@ -375,7 +375,11 @@ notification server:
   do-not-disturb as Omarchy's (it's kept in Omarchy's own
   `~/.local/state/omarchy/notifications/quiet.json`), so the bar indicator
   and the dock toggle agree.
-- **Earlier** lists closed notifications from the last 24 hours (at most
+- The list scrolls below the controls. Each group is ordered by its latest
+  activity. When you leave the list, cards that were at least half visible
+  after scrolling settled count as read. Folded and offscreen cards keep
+  their unread state. **Mark read** covers the entire list.
+- **Earlier** labels closed notifications from the last 24 hours (at most
   `notifyHistoryLimit`), kept in
   `~/.local/state/omarchy/island/notifications.json`, readable only by you.
   Pictures sent over the bus and buttons aren't kept. **Clear history**

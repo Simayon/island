@@ -779,7 +779,7 @@ Item {
     zoneProbeRun.running = true
   }
   onWorldCitiesChanged: probeZones()
-  onIsOpenChanged: { if (isOpen) { worldNow = Date.now(); probeZones() }; markSeen(); refreshIconsForSettings() }
+  onIsOpenChanged: { if (isOpen) { worldNow = Date.now(); probeZones() }; refreshIconsForSettings() }
 
   Process {
     id: zoneProbeRun
@@ -1151,10 +1151,7 @@ Item {
     }
   }
 
-  // The notifications page counts as read once it's on screen.
-  function markSeen() { if (notify && isOpen && page === "notifications") notify.markAllRead() }
   onPageChanged: {
-    markSeen()
     // Another page ends the keyboard mode, which only walks notifications.
     if (keyboardMode && page !== "notifications") stopKeyboard(false)
     refreshIconsForSettings()
