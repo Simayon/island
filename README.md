@@ -262,7 +262,7 @@ the island's own keys and nothing else.
 | `openWidth` | 420–960, step 10 | `560` | Width of the open island |
 | `blur` | `true`, `false` | `true` | Blur behind the island with a glassy bar |
 | `clock` | `true`, `false` | `true` | Open by hovering the clock (`false`: only the edge strip) |
-| `clockClick` | `pin`, `calendar`, `omarchy` | `calendar` | Clock click: pin the island, open it on the calendar, or Omarchy's calendar |
+| `clockClick` | `pin`, `calendar`, `notifications`, `omarchy` | `calendar` | Clicking the date or clock pins Island or opens the calendar, notification list or Omarchy panel. Notifications falls back to Calendar when Island notifications are off. |
 | `barClicks` | `true`, `false` | `true` | A click on the bar's world clock or weather opens the World page |
 | `anchor` | `clock`, `widget`, `center` | `clock` | Hang from Omarchy's clock, from the island's own spot on the bar, or the bar's center |
 | `clockWidth` | 60–400 | `120` | Hover zone when the clock can't be found |

@@ -52,7 +52,7 @@ Row {
   property real enter: 1
   onNoteChanged: if (note && island.animate) { enter = 0; enterAnim.restart() }
   Component.onCompleted: if (note && island.animate) { enter = 0; enterAnim.restart() }
-  NumberAnimation { id: enterAnim; target: root; property: "enter"; to: 1; duration: Style.duration(250); easing.type: Easing.Bezier; easing.bezierCurve: [0.18, 0.86, 0.26, 1, 1, 1] }
+  NumberAnimation { id: enterAnim; target: root; property: "enter"; to: 1; duration: Style.duration(165); easing.type: Easing.Bezier; easing.bezierCurve: [0.18, 0.86, 0.26, 1, 1, 1] }
   opacity: kind === "notification" ? enter : 1
   transform: [
     Translate { y: root.kind === "notification" ? (1 - root.enter) * -Style.space(6) : 0 },

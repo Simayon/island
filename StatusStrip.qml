@@ -32,7 +32,8 @@ Row {
   readonly property bool motion: island.animate && resting && Style.duration(250) > 0
   spacing: Style.space(9)
 
-  HoverHandler { id: pointer }
+  required property bool nearby
+  signal chosen()
   PwObjectTracker { objects: strip.sink ? [strip.sink] : [] }
   SystemClock { id: clock; precision: SystemClock.Minutes }
 
@@ -99,7 +100,7 @@ Row {
       const signalLevel = connectedNetwork?.signalStrength ?? 1
       return signalLevel < 0.25 ? "󰤟" : signalLevel < 0.45 ? "󰤢" : signalLevel < 0.6 ? "󰤥" : "󰤨"
     case "speed":
-      if (!link || (cfg.statusSpeed === "hover" && !pointer.hovered) || (cfg.statusSpeed === "transfer" && rate < 1024)) return ""
+      if (!link || (cfg.statusSpeed === "hover" && !nearby) || (cfg.statusSpeed === "transfer" && rate < 1024)) return ""
       return "↓" + (rate >= 1048576 ? Commons.I18n.formatNumber(rate / 1048576, 1) + " MiB/s"
         : Commons.I18n.formatNumber(Math.round(rate / 1024)) + " KiB/s")
     case "bluetooth": return paired ? "󰂱" : ""
@@ -123,12 +124,14 @@ Row {
       TapHandler {
         gesturePolicy: TapHandler.WithinBounds
         onTapped: {
+          strip.chosen()
           const key = slot.modelData
           const panel = ({ wifi: "network", speed: "network", bluetooth: "bluetooth", volume: "audio", battery: "power" })[key]
           if (panel && strip.island.isOnBar("omarchy." + panel))
             Quickshell.execDetached(["omarchy-shell", "shell", "summon", "omarchy." + panel])
           else if (panel === "network") Quickshell.execDetached(["omarchy-menu", "network"])
-          else strip.island.openOn(key === "alerts" ? "notifications" : key === "clock" ? "calendar" : "home")
+          else if (key === "clock") strip.island.clockClicked()
+          else strip.island.openOn(key === "alerts" ? "notifications" : "home")
         }
       }
       Text {

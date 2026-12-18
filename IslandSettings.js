@@ -40,7 +40,7 @@ var SCHEMA = [
   { key: "idleMotion", type: "bool", def: true, section: "look" },
 
   { key: "clock", type: "bool", def: true, section: "open" },
-  { key: "clockClick", type: "enum", options: ["pin", "calendar", "omarchy"], def: "calendar", section: "open" },
+  { key: "clockClick", type: "enum", options: ["pin", "calendar", "notifications", "omarchy"], def: "calendar", section: "open" },
   { key: "anchor", type: "enum", options: ["clock", "widget", "center"], def: "clock", section: "open" },
   { key: "clockWidth", type: "int", min: 60, max: 400, step: 10, def: 120, section: "open" },
   { key: "hoverOpen", type: "bool", def: true, section: "open" },

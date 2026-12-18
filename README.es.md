@@ -278,7 +278,7 @@ quita solo las claves propias de la isla.
 | `openWidth` | 420–960, paso 10 | `560` | Ancho de la isla abierta |
 | `blur` | `true`, `false` | `true` | Desenfoque detrás de la isla con la barra de cristal |
 | `clock` | `true`, `false` | `true` | Abrir al pasar sobre el reloj (`false`: solo la franja del borde) |
-| `clockClick` | `pin`, `calendar`, `omarchy` | `calendar` | Clic en el reloj: fijar la isla, abrirla en el calendario o el calendario de Omarchy |
+| `clockClick` | `pin`, `calendar`, `notifications`, `omarchy` | `calendar` | Pulsar la fecha o el reloj fija la isla o abre el calendario, las notificaciones o el panel de Omarchy. Si la isla no gestiona las notificaciones, se abre el calendario. |
 | `barClicks` | `true`, `false` | `true` | Un clic en la hora mundial o el clima de la barra abre la página Mundo |
 | `anchor` | `clock`, `widget`, `center` | `clock` | Colgar del reloj de Omarchy, del sitio de la isla en la barra o del centro |
 | `clockWidth` | 60–400 | `120` | Zona de hover si no se encuentra el reloj |

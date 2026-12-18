@@ -170,6 +170,7 @@
         "options": [
           "pin",
           "calendar",
+          "notifications",
           "omarchy"
         ],
         "defaultValue": "calendar"

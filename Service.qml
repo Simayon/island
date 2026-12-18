@@ -67,8 +67,7 @@ Item {
   // disabled first (omarchy plugin disable omarchy.osd).
   readonly property bool osdEnabled: cfg.osd
   readonly property bool batteryEnabled: cfg.battery
-  // Left click on the clock: "pin" the island, open it on the "calendar"
-  // page, or leave it to "omarchy"'s own calendar panel.
+  // Click the date to pin Island, open a page or forward to the native clock.
   readonly property string clockClick: cfg.clockClick
   // What the island hangs from: Omarchy's "clock", its own bar "widget", or
   // the "center" of the bar.
@@ -432,13 +431,12 @@ Item {
   }
 
   // Left click on the clock. Right and middle stay with Omarchy's clock.
-  // Returns false when the click went to Omarchy's own panel, so the
-  // window can let go of its hover.
   function clockClicked() {
     if (clockClick === "omarchy" && isOnBar("omarchy.clock")) {
       Quickshell.execDetached(["omarchy-shell", "omarchy.clock", "toggle"])
       return false
     }
+    if (clockClick === "notifications") return openOn(notificationsEnabled ? "notifications" : "calendar")
     if (clockClick === "calendar") return openOn("calendar")
     pinned = !pinned
     return true

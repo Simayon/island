@@ -128,6 +128,7 @@
   { "id": "opt_focus", "os": ["omarchy"], "en": "Focus", "es": "Enfoque", "pt": "Foco" },
   { "id": "opt_calendar", "os": ["omarchy"], "en": "Calendar", "es": "Calendario", "pt": "Calendário" },
   { "id": "opt_world", "os": ["omarchy"], "en": "World", "es": "Mundo", "pt": "Mundo" },
+  { "id": "opt_notifications", "os": ["omarchy"], "en": "Notifications", "es": "Notificaciones", "pt": "Notificações" },
   { "id": "opt_pin", "os": ["omarchy"], "en": "Pin island", "es": "Fijar isla", "pt": "Fixar ilha" },
   { "id": "opt_omarchy", "os": ["omarchy"], "en": "Omarchy panel", "es": "Panel de Omarchy", "pt": "Painel do Omarchy" },
   { "id": "opt_clock", "os": ["omarchy"], "en": "Clock", "es": "Reloj", "pt": "Relógio" },

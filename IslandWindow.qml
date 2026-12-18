@@ -157,7 +157,7 @@ PanelWindow {
   property real bodyCenter: wantedCenter
   Behavior on bodyCenter {
     enabled: win.island.animate
-    NumberAnimation { duration: 220; easing.type: Easing.OutCubic }
+    NumberAnimation { duration: Style.duration(150); easing.type: Easing.OutCubic }
   }
 
   function place(alongStart, alongLen, acrossFrom, acrossLen) {
@@ -215,7 +215,7 @@ PanelWindow {
 
   // Covers the clock so hovering it opens the island. Clicks that would have
   // reached the clock are handled here: left goes to the island (pin, the
-  // calendar page, or Omarchy's own panel, as set), right and middle are
+  // calendar, notifications or Omarchy panel), right and middle are
   // passed on to the clock.
   MouseArea {
     id: clockZone
@@ -230,13 +230,11 @@ PanelWindow {
       else if (mouse.button === Qt.MiddleButton)
         Quickshell.execDetached(["omarchy-menu-timezone"])
       else {
-        if (!win.island.clockClicked()) {
-          enterTimer.stop()
-          win.hovered = false
-        } else if (win.island.pinned) {
-          enterTimer.stop()
-          win.hovered = true
-        }
+        // A second tap must close even while the pointer is still over the date.
+        enterTimer.stop()
+        leaveTimer.stop()
+        win.island.clockClicked()
+        win.hovered = false
       }
     }
   }
@@ -311,13 +309,14 @@ PanelWindow {
   // reaching for a control doesn't snap it shut.
   Timer {
     id: enterTimer
-    // Give the user enough time to choose a status icon before expanding.
-    interval: win.compact ? Math.max(win.island.hoverDelay, 650) : win.island.hoverDelay
+    // Only the clickable status row needs a grace period. Never delay the date.
+    interval: win.compact && stripHover.hovered
+      ? Math.max(win.island.hoverDelay, 340) : win.island.hoverDelay
     onTriggered: win.hovered = true
   }
   Timer {
     id: leaveTimer
-    interval: 300
+    interval: 155
     onTriggered: win.hovered = false
   }
 
@@ -535,15 +534,14 @@ PanelWindow {
 
     // Springs rather than timed curves: they keep their velocity when the
     // target changes mid-flight, so a quick in-and-out of the pointer bends
-    // the motion instead of restarting it. Opening is loose and settles with
-    // a little wobble; closing is stiffer and barely overshoots. Width is a
-    // touch softer than height so the body stretches before it widens.
+    // the motion instead of restarting it. Width leads slightly on expansion.
+    // Heavier damping on exit keeps the strip from dipping past its target.
     readonly property bool closing: win.mode === "closed"
     Behavior on bodyWidth {
       enabled: win.island.animate && Style.duration(1) > 0
       SpringAnimation {
-        spring: body.closing ? 6.5 : 3.8
-        damping: body.closing ? 0.6 : 0.36
+        spring: body.closing ? 8.0 : 6.2
+        damping: body.closing ? 0.72 : 0.50
         mass: 1
         epsilon: 0.25
       }
@@ -551,8 +549,8 @@ PanelWindow {
     Behavior on bodyHeight {
       enabled: win.island.animate && Style.duration(1) > 0
       SpringAnimation {
-        spring: body.closing ? 7.5 : 4.4
-        damping: body.closing ? 0.65 : 0.38
+        spring: body.closing ? 8.0 : 5.8
+        damping: body.closing ? 0.72 : 0.52
         mass: 1
         epsilon: 0.25
       }
@@ -590,7 +588,10 @@ PanelWindow {
         active: win.hasStrip
         anchors.centerIn: parent
         visible: win.compact
+        HoverHandler { id: stripHover }
         sourceComponent: StatusStrip {
+          nearby: stripHover.hovered
+          onChosen: enterTimer.stop()
           island: win.island
           resting: win.mode === "closed"
         }
@@ -630,11 +631,11 @@ PanelWindow {
               transform: Translate {
                 x: win.edge === "left" ? -peekItem.drop : (win.edge === "right" ? peekItem.drop : 0)
                 y: win.edge === "top" ? -peekItem.drop : (win.edge === "bottom" ? peekItem.drop : 0)
-                Behavior on x { enabled: win.island.animate; NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
-                Behavior on y { enabled: win.island.animate; NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+                Behavior on x { enabled: win.island.animate; NumberAnimation { duration: Style.duration(155); easing.type: Easing.OutCubic } }
+                Behavior on y { enabled: win.island.animate; NumberAnimation { duration: Style.duration(155); easing.type: Easing.OutCubic } }
               }
-              Behavior on opacity { enabled: win.island.animate; NumberAnimation { duration: peekItem.shown ? 220 : 140; easing.type: Easing.OutCubic } }
-              Behavior on scale { enabled: win.island.animate; NumberAnimation { duration: 260; easing.type: Easing.OutBack; easing.overshoot: 1.2 } }
+              Behavior on opacity { enabled: win.island.animate; NumberAnimation { duration: Style.duration(peekItem.shown ? 125 : 90); easing.type: Easing.OutCubic } }
+              Behavior on scale { enabled: win.island.animate; NumberAnimation { duration: Style.duration(165); easing.type: Easing.OutCubic } }
             }
           }
         }
@@ -658,7 +659,7 @@ PanelWindow {
               shown: win.mode === "open" && (win.vertical ? body.bodyWidth : body.bodyHeight) > win.targetAcross * 0.45
               opacity: shown ? 1 : 0
               visible: opacity > 0
-              Behavior on opacity { enabled: win.island.animate; NumberAnimation { duration: openItem.shown ? 80 : 140 } }
+              Behavior on opacity { enabled: win.island.animate; NumberAnimation { duration: Style.duration(openItem.shown ? 80 : 90) } }
             }
           }
         }

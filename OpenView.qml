@@ -33,7 +33,7 @@ Column {
     width: parent.width
     height: tabs.height
     opacity: root.shown ? 1 : 0
-    Behavior on opacity { enabled: root.island.animate; NumberAnimation { duration: 260 } }
+    Behavior on opacity { enabled: root.island.animate; NumberAnimation { duration: Style.duration(110) } }
 
     Text {
       anchors.left: parent.left
