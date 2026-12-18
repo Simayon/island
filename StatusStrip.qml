@@ -30,7 +30,8 @@ Row {
   readonly property int level: battery?.isPresent ? Math.round(100 * battery.percentage) : -1
   readonly property bool charging: battery?.state === UPowerDeviceState.Charging
   readonly property bool motion: island.animate && resting && Style.duration(250) > 0
-  spacing: Style.space(9)
+  // Each slot owns half its gap so a radio can enter without a spacing jump.
+  spacing: 0
 
   required property bool nearby
   signal chosen()
@@ -122,8 +123,34 @@ Row {
     delegate: Row {
       id: slot
       required property string modelData
+      readonly property bool radio: modelData === "bluetooth"
+      readonly property string value: strip.label(modelData)
+      readonly property bool present: value !== ""
+      // A toggle made from the expanded controls should animate on return.
+      property bool deferred: false
+      onPresentChanged: deferred = radio && present && !strip.resting
+      Connections {
+        target: strip
+        function onRestingChanged() {
+          if (strip.resting && slot.deferred) Qt.callLater(() => { slot.deferred = false })
+        }
+      }
+      property real reveal: present && !deferred ? 1 : 0
+      Behavior on reveal {
+        enabled: slot.radio && strip.motion
+        NumberAnimation {
+          duration: Style.duration(slot.present ? 240 : 145)
+          easing.type: Easing.Bezier
+          easing.bezierCurve: slot.present ? [0.22, 0.72, 0.24, 1, 1, 1] : [0.32, 0, 0.62, 1, 1, 1]
+        }
+      }
       spacing: Style.space(4)
-      visible: labelText.text !== ""
+      leftPadding: Style.space(4) * reveal
+      rightPadding: Style.space(5) * reveal
+      visible: reveal > 0
+      // Retain the glyph until the closing motion has finished.
+      property string lastGlyph: "󰂯"
+      onValueChanged: if (radio && present) lastGlyph = value
       TapHandler {
         gesturePolicy: TapHandler.WithinBounds
         onTapped: {
@@ -140,7 +167,26 @@ Row {
       Text {
         id: labelText
         textFormat: Text.PlainText
-        text: strip.label(slot.modelData)
+        text: slot.radio && !slot.present ? slot.lastGlyph : slot.value
+        width: implicitWidth * slot.reveal
+        horizontalAlignment: Text.AlignHCenter
+        opacity: slot.reveal
+        transform: Scale {
+          origin.x: labelText.width / 2
+          origin.y: labelText.height / 2
+          // Squeeze horizontally, then settle as the neighbours separate.
+          xScale: slot.radio ? 0.28 + 0.72 * labelText.unfold : 1
+          yScale: slot.radio ? 1 + 0.16 * Math.sin(Math.PI * slot.reveal) : 1
+        }
+        property real unfold: slot.present && !slot.deferred ? 1 : 0
+        Behavior on unfold {
+          enabled: slot.radio && strip.motion
+          NumberAnimation {
+            duration: Style.duration(slot.present ? 270 : 130)
+            easing.type: Easing.Bezier
+            easing.bezierCurve: slot.present ? [0.34, 0.04, 0.22, 1.24, 1, 1] : [0.25, 0, 0.68, 1, 1, 1]
+          }
+        }
         color: slot.modelData === "alerts" && strip.island.doNotDisturb
           ? (strip.cfg.statusSurface === "black" ? "#ffc57a" : Commons.Color.accent) : strip.ink
         font.family: Style.font.family
